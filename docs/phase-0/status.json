@@ -1,0 +1,18 @@
+{
+  "phase": "Fase 0 — Descoberta e spikes",
+  "date": "2026-07-24",
+  "current_milestone": "M1",
+  "state": "documents_prepared_awaiting_formal_review",
+  "assumptions": "accepted_provisionally",
+  "adrs": {
+    "ADR-001": "Proposed",
+    "ADR-002": "Proposed",
+    "ADR-003": "Proposed",
+    "ADR-004": "Proposed",
+    "ADR-005": "Proposed",
+    "ADR-006": "Proposed"
+  },
+  "next_gate": "Review M1",
+  "next_commit": "09 spike: create tenant RLS schema and runtime roles",
+  "product_code_allowed": false
+}
