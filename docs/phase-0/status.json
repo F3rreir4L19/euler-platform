@@ -1,8 +1,8 @@
 {
   "phase": "Fase 0 — Descoberta e spikes",
   "date": "2026-07-24",
-  "current_milestone": "M1",
-  "state": "documents_prepared_awaiting_formal_review",
+  "current_milestone": "M2",
+  "state": "spk001_implementation_ready_awaiting_postgresql_execution",
   "assumptions": "accepted_provisionally",
   "adrs": {
     "ADR-001": "Proposed",
@@ -12,7 +12,7 @@
     "ADR-005": "Proposed",
     "ADR-006": "Proposed"
   },
-  "next_gate": "Review M1",
-  "next_commit": "09 spike: create tenant RLS schema and runtime roles",
+  "next_gate": "Execute TST-001–TST-004 on real PostgreSQL",
+  "next_commit": "11 spike: add dynamic record and link storage (blocked until SPK-001 evidence)",
   "product_code_allowed": false
 }

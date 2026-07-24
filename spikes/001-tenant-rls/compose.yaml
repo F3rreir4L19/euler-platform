@@ -38,6 +38,16 @@ services:
         condition: service_healthy
     command: ["python", "src/manage.py", "migrate", "--noinput"]
 
+  test:
+    build: .
+    environment:
+      <<: *database-env
+      DJANGO_SETTINGS_MODULE: spike_rls.settings_runtime
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["pytest", "-q", "tests"]
+
   web:
     build: .
     profiles: ["manual"]

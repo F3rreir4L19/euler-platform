@@ -11,7 +11,7 @@ A Fase 0 existe para testar decisões estruturais antes de criar a fundação do
 - ADR-001 a ADR-006 em estado **Proposed**.
 - Modelos C4, DFD e contratos mínimos preparados para revisão.
 - Spikes documentados e prontos para execução.
-- Próximo commit técnico: `09 spike: create tenant RLS schema and runtime roles`.
+- SPK-001 implementado com roles, RLS, TenantContext e TST-001–004; execução empírica contra PostgreSQL ainda pendente.
 
 Consulte `docs/phase-0/status.json` e `START_HERE.md` antes de alterar qualquer arquivo.
 
@@ -52,7 +52,7 @@ Depois:
 1. revisar `docs/assumptions/assumption-register.md`;
 2. revisar ADR-001 a ADR-006;
 3. preencher o checklist de `docs/phase-0/review-checklist.md`;
-4. iniciar `spikes/001-tenant-rls/` somente após o gate M1.
+4. executar `make test` em `spikes/001-tenant-rls/` em um host com Docker para decidir o ADR-003.
 
 ## Regras de ouro
 

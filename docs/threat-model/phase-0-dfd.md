@@ -38,6 +38,10 @@ flowchart LR
 | Sensitive logging | payload/PII em erro ou trace | schemas de log, redaction e correlação. |
 | Boundary erosion | ORM/tabela de outro contexto | testes de arquitetura e ownership. |
 
+## Limite da barreira RLS por GUC
+
+O SPK-001 valida falhas de aplicação sob um `TenantContext` autenticado. A role de runtime consegue definir custom GUCs e, portanto, RLS por `current_setting()` não resiste sozinha a SQL injection arbitrária ou roubo da credencial do banco. Esses cenários pertencem à trust boundary do processo runtime e exigem queries parametrizadas/AST restrita, segredo protegido, role de menor privilégio e detecção operacional.
+
 ## Kill criteria do SPK-001
 
 Qualquer leitura ou escrita cross-tenant, dependência de middleware HTTP para jobs, role privilegiada no runtime ou contexto residual encerra o spike e bloqueia ADR-003.

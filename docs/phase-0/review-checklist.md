@@ -18,20 +18,25 @@
 ## Segurança
 
 - [ ] ADR-003 revisado por alguém responsável por segurança/tenancy.
-- [ ] Kill criteria do SPK-001 aceitos.
-- [ ] Role runtime nunca será owner/BYPASSRLS.
-- [ ] Dataset é 100% sintético.
+- [x] Kill criteria do SPK-001 aceitos.
+- [x] Role runtime nunca será owner/BYPASSRLS.
+- [x] Dataset é 100% sintético.
 - [ ] Logs e audit minimizam dados.
 
 ## Execução
 
-- [ ] Ambiente PostgreSQL real será usado.
-- [ ] Critérios de aceite e falsificação do SPK-001 estão claros.
+- [x] Ambiente PostgreSQL real será usado.
+- [x] Critérios de aceite e falsificação do SPK-001 estão claros.
 - [ ] Responsável pelo relatório do spike definido.
-- [ ] Data de expiração do spike aceita.
+- [x] Data de expiração do spike aceita.
 
 ## Aprovação
 
 - Produto: __________________  Data: __________
 - Arquitetura: ______________  Data: __________
 - Segurança: _________________  Data: __________
+
+## Registro de execução
+
+- Implementação do harness autorizada pelo owner do projeto em 24/07/2026.
+- Revisão formal de Segurança e execução empírica continuam pendentes; nenhuma assinatura foi presumida.

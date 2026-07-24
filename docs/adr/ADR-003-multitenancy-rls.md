@@ -51,6 +51,10 @@ As consequências abaixo são uma elaboração operacional provisória da decis�
 
 SPK-001 executa requests, SQL direto, bulk operations, pooling, tasks e alternância rápida entre dois tenants. Casos sem contexto e contexto adulterado precisam falhar fechado.
 
+## Implementação experimental preparada
+
+O harness descartável está em `spikes/001-tenant-rls/` e contém roles separadas, policies `USING`/`WITH CHECK`, função de resolução de membership, `TenantContext` transacional e as suítes TST-001–004. A existência do código não altera o status deste ADR; ele permanece `Proposed` até a execução em PostgreSQL real.
+
 ## Evidência a coletar
 
 Matriz de isolamento; logs de role/policy; testes de contexto residual; planos SQL; comportamento de jobs administrativos.
