@@ -1,43 +1,49 @@
 # Comece aqui
 
-## 1. Verifique o repositório
+## Estado atual
+
+A Fase 0 está no marco M2.
+
+O SPK-001 já possui implementação, roles PostgreSQL, policies RLS,
+TenantContext, testes HTTP, testes SQL, teste de pooling e teste de worker.
+
+A execução empírica contra PostgreSQL real ainda está pendente.
+
+## Verifique o repositório
 
 ```bash
-python tooling/validate_phase0.py
-```
+python3 tooling/validate_phase0.py
+python3 tooling/phase0_status.py
+git status --short
+Leia antes de alterar
+AGENTS.md
+SPECS.md
+ROADMAP.md
+docs/phase-0/status.json
+docs/task-plans/TASK-001-execute-spk001.md
+docs/adr/ADR-003-multitenancy-rls.md
+spikes/001-tenant-rls/README.md
+Próxima ação
 
-O validador deve terminar com `PHASE0 VALIDATION: OK`.
+Executar TST-001–TST-004 em PostgreSQL real:
 
-## 2. Revise o gate M1
+cd spikes/001-tenant-rls
 
-A documentação está pronta, mas a revisão formal ainda precisa ser registrada:
+make static
+make test
+make evidence
+make down
 
-- [ ] Assumptions AS-01–AS-12 aceitas ou alteradas por Produto/Arquitetura.
-- [ ] ADR-001 e ADR-002 revisadas.
-- [ ] ADR-003 e threat model revisados por Segurança/Arquitetura.
-- [ ] ADR-004 a ADR-006 revisadas.
-- [ ] C4, DFD e contratos mínimos coerentes.
-- [ ] Critérios de kill do SPK-001 aceitos antes de escrever código.
+Nenhum código deve ser alterado apenas para produzir uma suíte verde sem
+antes registrar e analisar a falha original.
 
-Use `docs/phase-0/review-checklist.md`.
+Gate
 
-## 3. Próxima mudança permitida
+ADR-003 só poderá mudar de Proposed depois que:
 
-O próximo commit é:
-
-```text
-09 spike: create tenant RLS schema and runtime roles
-```
-
-Ele deve viver apenas em `spikes/001-tenant-rls/` e conter a estrutura mínima para provar ou falsificar ADR-003. Não copie código do spike para uma futura Fase 1 sem revisão explícita.
-
-## 4. O SPK-001 deve provar
-
-- role de runtime não proprietária e sem `BYPASSRLS`;
-- `ENABLE ROW LEVEL SECURITY` e `FORCE ROW LEVEL SECURITY`;
-- políticas `USING` e `WITH CHECK`;
-- `SET LOCAL app.tenant_id` dentro da transação;
-- falha fechada sem contexto;
-- ausência de contaminação A/B/A no pool;
-- rejeição de worker sem envelope válido;
-- zero leitura ou escrita cross-tenant sob SQL direto.
+não houver leitura ou escrita cross-tenant;
+a role de runtime não possuir ownership nem BYPASSRLS;
+ausência de contexto falhar fechado;
+o teste A/B/A provar ausência de contaminação no pool;
+workers rejeitarem envelopes inválidos;
+evidências forem revisadas.
